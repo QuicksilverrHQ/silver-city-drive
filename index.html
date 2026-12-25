@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Silver City Drive</title>
+<meta name="description" content="An original top-down open-world driving mini-game. Collect coins, deliver packages, outrun the police.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="game-wrap">
+  <header id="hud" aria-label="Game status">
+    <div class="hud-box"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+    <div class="hud-box"><span class="hud-label">Coins</span><strong id="hud-coins">0</strong></div>
+    <div class="hud-box"><span class="hud-label">Speed</span><strong id="hud-speed">0 km/h</strong></div>
+    <div class="hud-box"><span class="hud-label">Health</span><strong id="hud-health">100</strong></div>
+    <div class="hud-box wanted"><span class="hud-label">Wanted</span><strong id="hud-wanted" aria-label="0 wanted stars">☆☆☆☆☆</strong></div>
+    <div class="hud-buttons">
+      <button id="btn-daynight" type="button" title="Toggle day / night (N)">🌙 Night</button>
+      <button id="btn-pause" type="button" title="Pause (P or Esc)">⏸ Pause</button>
+      <button id="btn-restart" type="button" title="Restart (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <p id="mission-bar" role="status">Mission: drive to the glowing package 📦</p>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="600" aria-label="Silver City Drive game canvas"></canvas>
+
+    <!-- Start / pause / game-over overlay -->
+    <div id="overlay">
+      <h1>🏙️ Silver City Drive</h1>
+      <p class="tagline">Collect coins. Deliver packages. Don't get busted.</p>
+      <ul class="howto">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys — drive</li>
+        <li><kbd>Space</kbd> — handbrake &nbsp; <kbd>N</kbd> — day/night &nbsp; <kbd>P</kbd> — pause</li>
+        <li>Hit traffic or grab coins near police and your wanted stars rise ⭐</li>
+        <li>Follow the yellow arrow to the package, then to the drop-off</li>
+      </ul>
+      <button id="btn-start" type="button">▶ Start driving</button>
+      <p id="overlay-note"></p>
+    </div>
+  </div>
+
+  <!-- Mobile touch controls (shown on small / touch screens) -->
+  <nav id="touch-controls" aria-label="Touch driving controls">
+    <div class="touch-left">
+      <button type="button" data-key="left" aria-label="Steer left">◀</button>
+      <button type="button" data-key="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button type="button" data-key="down" aria-label="Brake / reverse">▼</button>
+      <button type="button" data-key="up" aria-label="Accelerate">▲</button>
+    </div>
+  </nav>
+
+  <footer>Silver City Drive — an original mini-game. No external assets; everything is drawn with code.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

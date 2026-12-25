@@ -1,0 +1,81 @@
+/* Silver City Drive — styles (mobile-first, no external assets) */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #10131c; color: #eef1f8;
+  min-height: 100vh;
+}
+#game-wrap { max-width: 1000px; margin: 0 auto; padding: 10px; }
+
+/* ---- HUD ---- */
+#hud {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+  margin-bottom: 8px;
+}
+.hud-box {
+  background: #1b2030; border: 1px solid #2c3450; border-radius: 10px;
+  padding: 6px 12px; min-width: 86px; text-align: center;
+}
+.hud-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #9aa6c7; }
+.hud-box strong { font-size: 18px; }
+.hud-box.wanted strong { color: #ffd23f; letter-spacing: 2px; }
+.hud-buttons { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+button {
+  font: inherit; cursor: pointer; border-radius: 10px;
+  border: 1px solid #2c3450; background: #232a42; color: #eef1f8;
+  padding: 8px 14px;
+}
+button:hover, button:focus-visible { background: #2d3757; outline: 2px solid #ffd23f; outline-offset: 1px; }
+
+#mission-bar {
+  margin: 0 0 8px; padding: 8px 12px; border-radius: 10px;
+  background: #2a2410; border: 1px solid #6b5a1e; color: #ffe9a8;
+  font-weight: 600;
+}
+
+/* ---- Stage / canvas / overlay ---- */
+#stage { position: relative; }
+canvas#game {
+  display: block; width: 100%; height: auto;
+  background: #3f7a3a; border: 2px solid #2c3450; border-radius: 12px;
+  touch-action: none; /* stop the page scrolling while driving on touch */
+}
+#overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(10, 13, 24, .82); border-radius: 12px; padding: 20px;
+}
+#overlay.hidden { display: none; }
+#overlay h1 { margin: 0 0 4px; font-size: clamp(26px, 5vw, 42px); }
+.tagline { margin: 0 0 14px; color: #c6cfe8; }
+.howto { list-style: none; margin: 0 0 18px; padding: 0; line-height: 1.9; color: #c6cfe8; }
+kbd {
+  background: #232a42; border: 1px solid #3a4568; border-bottom-width: 3px;
+  border-radius: 6px; padding: 1px 7px; margin: 0 2px; font-family: inherit;
+}
+#btn-start {
+  font-size: 20px; font-weight: 700; padding: 14px 30px;
+  background: #ffd23f; color: #1b1600; border-color: #ffd23f;
+}
+#btn-start:hover { background: #ffdd6b; }
+#overlay-note { color: #9aa6c7; min-height: 1.2em; }
+
+/* ---- Touch controls: hidden until a touch/small screen ---- */
+#touch-controls {
+  display: none; justify-content: space-between; margin-top: 10px;
+  user-select: none; -webkit-user-select: none;
+}
+#touch-controls button {
+  width: 72px; height: 72px; font-size: 28px; border-radius: 50%;
+  background: rgba(35, 42, 66, .9);
+}
+#touch-controls button.active { background: #ffd23f; color: #1b1600; }
+.touch-left, .touch-right { display: flex; gap: 12px; }
+@media (pointer: coarse), (max-width: 700px) {
+  #touch-controls { display: flex; }
+  .hud-box { min-width: 68px; padding: 4px 8px; }
+  .hud-box strong { font-size: 15px; }
+}
+
+footer { text-align: center; color: #7c87a8; font-size: 13px; margin: 14px 0 6px; }
